@@ -1,0 +1,259 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #1f2937;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App container */
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Header styles */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f3f4f6;
+  z-index: 10;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lion-logo {
+  width: 24px;
+  height: 24px;
+  color: #1f2937;
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.toggle-icon {
+  width: 16px;
+  height: 16px;
+  color: #6b7280;
+}
+
+.switch-text {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.mode-toggle::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    #d1d5db 0px,
+    #d1d5db 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  border-radius: 1px;
+}
+
+.menu-toggle {
+  width: 20px;
+  height: 20px;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.geometric-lion {
+  width: 100%;
+  max-width: 400px;
+  height: 400px;
+  position: relative;
+}
+
+.lion-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dot styles */
+.dot {
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.1));
+}
+
+.dot:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.2));
+}
+
+.dot.red {
+  filter: drop-shadow(0 0 3px rgba(239, 68, 68, 0.4));
+}
+
+.dot.blue {
+  filter: drop-shadow(0 0 3px rgba(59, 130, 246, 0.4));
+}
+
+.dot.purple {
+  filter: drop-shadow(0 0 3px rgba(139, 92, 246, 0.4));
+}
+
+.dot.black {
+  filter: drop-shadow(0 0 3px rgba(31, 41, 55, 0.4));
+}
+
+/* Connecting lines */
+.connecting-lines line {
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.connecting-lines:hover line {
+  opacity: 0.8;
+}
+
+/* Background particles animation */
+.particle {
+  animation: float 8s ease-in-out infinite;
+}
+
+.particle:nth-child(odd) {
+  animation-delay: -2s;
+  animation-duration: 10s;
+}
+
+.particle:nth-child(3n) {
+  animation-delay: -4s;
+  animation-duration: 12s;
+}
+
+.particle:nth-child(5n) {
+  animation-delay: -6s;
+  animation-duration: 14s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.4;
+  }
+  25% {
+    transform: translateY(-8px) translateX(4px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-4px) translateX(-3px);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translateY(-12px) translateX(2px);
+    opacity: 0.7;
+  }
+}
+
+/* Cookie icon */
+.cookie-icon {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  width: 20px;
+  height: 20px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.cookie-icon:hover {
+  color: #1f2937;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem;
+  }
+  
+  .main-content {
+    padding: 1rem;
+  }
+  
+  .geometric-lion {
+    max-width: 300px;
+    height: 300px;
+  }
+  
+  .switch-text {
+    display: none;
+  }
+  
+  .mode-toggle::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .geometric-lion {
+    max-width: 250px;
+    height: 250px;
+  }
+  
+  .header-controls {
+    gap: 1rem;
+  }
+}
+
